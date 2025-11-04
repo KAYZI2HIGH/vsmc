@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VSMC — "Vercel for Smart Contracts" on Celo
 
-## Getting Started
+Deploy smart contracts from any standard Hardhat GitHub repo to Celo in one click. Users connect Valora/MetaMask to sign and pay gas. The backend sandboxes compilation and returns artifacts for user-signed deploys.
 
-First, run the development server:
+## Features
+
+- Celo-first UX (Alfajores/Mainnet), mobile-friendly
+- GitHub OAuth: pick repo → validate Hardhat structure
+- Sandboxed compile (Docker), build logs, artifact return
+- One-contract deploy with simple constructors (string, uint256, address)
+- shadcn UI + magic MCP-driven components; Composer Kit wallet-ready
+
+## Quick start
 
 ```bash
+npm install
+cp .env.example .env.local # fill values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See `SETUP.md` for full instructions.
 
-## Learn More
+## Roadmap
 
-To learn more about Next.js, take a look at the following resources:
+- Repo eligibility improvements (plugins, monorepos)
+- Deploy history with Supabase
+- Contract verification links
+- Templates and CREATE2 factory (future)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contributing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Deploy on Vercel
+## Code of Conduct
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Security
+
+See [SECURITY.md](SECURITY.md).
+
+## License
+
+This repository is made available under the Business Source License 1.1 (BUSL-1.1). Non‑production evaluation and internal testing are permitted. Production or commercial use requires a separate commercial license from the project owner. See [LICENSE](LICENSE). After the Change Date, the code transitions to Apache 2.0.
