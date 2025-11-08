@@ -50,7 +50,7 @@ export function FeaturesSectionWithBentoGrid() {
       <div className="relative py-10 lg:py-32 max-w-5xl mx-auto">
         <div className="px-8">
           <h4 className="text-3xl lg:text-5xl lg:leading-tight max-w-5xl mx-auto text-center tracking-tight font-medium text-black dark:text-white">
-            Packed with <span className="text-[#814AC8]">thousands</span> of
+            Packed with <span className="not-dark:text-[#814AC8]">thousands</span> of
             features
           </h4>
 
@@ -96,7 +96,7 @@ const FeatureCard = ({
 
 const FeatureTitle = ({ children }: { children?: React.ReactNode }) => {
   return (
-    <p className="max-w-5xl mx-auto text-left tracking-tight text-[#814AC8]  text-xl md:text-2xl md:leading-snug">
+    <p className="max-w-5xl mx-auto text-left tracking-tight not-dark:text-[#814AC8]  text-xl md:text-2xl md:leading-snug">
       {children}
     </p>
   );

@@ -32,11 +32,11 @@ export function FeatureCard({ feature, className, ...props }: FeatureCardPorps) 
         </div>
       </div>
       <feature.icon
-        className="text-[#814AC8]/75 size-6"
+        className="not-dark:text-[#814AC8]/75 size-6"
         strokeWidth={1}
         aria-hidden
       />
-      <h3 className="mt-10 text-sm md:text-base text-[#814AC8]">
+      <h3 className="mt-10 text-sm md:text-base not-dark:text-[#814AC8]">
         {feature.title}
       </h3>
       <p className="text-muted-foreground relative z-20 mt-2 text-xs font-light">

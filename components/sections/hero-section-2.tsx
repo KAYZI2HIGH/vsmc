@@ -2,12 +2,15 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronRight, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronRight, Github, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimatedGroup } from "@/components/ui/animated-group";
 import { cn } from "@/lib/utils";
 import { useScroll } from "motion/react";
 import Image from "next/image";
+import AuthBtn from "../ui/auth-btn";
+import { useSession } from "next-auth/react";
+import ProfileDropdown from "../ui/profile-dropdown";
 
 const transitionVariants = {
   item: {
@@ -161,7 +164,7 @@ export function HeroSection() {
                         size="lg"
                         className="rounded-xl px-5 text-base bg-[#814AC8] text-white hover:bg-[#814AC8]/90"
                       >
-                        <Link href="#link">
+                        <Link href="/auth/signin">
                           <span className="text-nowrap">Start Building</span>
                         </Link>
                       </Button>
@@ -174,7 +177,7 @@ export function HeroSection() {
                       className="h-[42px] rounded-xl px-5 text-base"
                     >
                       <Link href="#link">
-                        <span className="text-nowrap">Request a demo</span>
+                        <span className="text-nowrap">Watch a demo</span>
                       </Link>
                     </Button>
                   </div>
@@ -232,6 +235,7 @@ const menuItems = [
 ];
 
 export const HeroHeader = () => {
+  const {data: session} = useSession()
   const [menuState, setMenuState] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
 
@@ -249,7 +253,7 @@ export const HeroHeader = () => {
       <nav
         data-state={menuState && "active"}
         className={cn(
-          "group fixed w-full border-b transition-colors duration-150 z-100",
+          "group fixed w-full border-b transition-colors duration-150 z-[20]",
           scrolled && "bg-background/50 backdrop-blur-3xl"
         )}
       >
@@ -305,24 +309,43 @@ export const HeroHeader = () => {
                 </ul>
               </div>
               <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
-                <Button
-                  asChild
-                  variant="outline"
-                  size="sm"
-                >
-                  <Link href="#">
-                    <span>Login</span>
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  size="sm"
-                  className="bg-[#814AC8] text-white hover:bg-[#814AC8]/90"
-                >
-                  <Link href="#">
-                    <span>Sign Up</span>
-                  </Link>
-                </Button>
+                {!session?.user ? (
+                  <Button
+                    size="sm"
+                    className="bg-[#814AC8] text-white hover:bg-[#814AC8]/90"
+                    asChild
+                  >
+                    <Link href="/auth/signin">
+                      <span>Get Started</span>
+                    </Link>
+                  </Button>
+                ) : (
+                  <div className="flex items-center justify-center gap-3">
+                    <Button
+                      variant={"ghost"}
+                      size={"sm"}
+                      asChild
+                    >
+                      <Link
+                        href="https://github.com/KAYZI2HIGH/vsmc"
+                        target="_blank"
+                      >
+                        <Github className="size-4" />
+                        <span>GitHub</span>
+                      </Link>
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="bg-[#814AC8] text-white hover:bg-[#814AC8]/90"
+                      asChild
+                    >
+                      <Link href="/dashboard">
+                        <span>Dashboard</span>
+                      </Link>
+                    </Button>
+                    <ProfileDropdown/>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -336,14 +359,13 @@ export const Logo = ({ className }: { className?: string }) => {
   return (
     <div className={cn("flex items-center space-x-2", className)}>
       {/* Logo Icon */}
-          <div className="relative h-6 w-6">
-              <Image 
-                src="/logo.png"
-                alt="VSMC Logo"
-                width={24}
+      <div className="relative h-6 w-6">
+        <Image
+          src="/logo.png"
+          alt="VSMC Logo"
+          width={24}
           height={24}
-          className="not-dark:invert "
-              />
+        />
       </div>
 
       {/* Logo Text */}

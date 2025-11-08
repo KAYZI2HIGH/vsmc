@@ -54,7 +54,7 @@ export default function Features() {
       <div className="mx-auto w-full max-w-5xl space-y-8 px-4">
         <AnimatedContainer className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-bold tracking-wide text-balance md:text-4xl lg:text-5xl ">
-            Power. <span className="text-[#814AC8]">Spead.</span> Control.
+            Power. <span className="not-dark:text-[#814AC8]">Spead.</span> Control.
           </h2>
           <p className="text-muted-foreground mt-4 text-sm tracking-wide text-balance md:text-base">
             Everything you need to deploy fast, secure, scalable dapps.
