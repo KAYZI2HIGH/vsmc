@@ -98,7 +98,7 @@ export const About3 = ({
       <section className="py-32 px-5 max-w-5xl mx-auto">
         <div className="container mx-auto ">
           <div className="mb-14 grid gap-5 text-center md:grid-cols-2 md:text-left">
-            <h1 className="text-5xl font-semibold text-[#814AC8]">{title}</h1>
+            <h1 className="text-5xl font-semibold not-dark:text-[#814AC8]">{title}</h1>
             <p className="text-muted-foreground">{description}</p>
           </div>
           <div className="grid gap-7 lg:grid-cols-3">
@@ -111,7 +111,7 @@ export const About3 = ({
               <div className="flex flex-col justify-between gap-6 rounded-xl border p-7 md:w-1/2 lg:w-auto">
                 <Logo />
                 <div>
-                  <p className="mb-2 text-lg font-semibold text-[#814AC8]">
+                  <p className="mb-2 text-lg font-semibold not-dark:text-[#814AC8]">
                     {breakout.title}
                   </p>
                   <p className="text-muted-foreground">
@@ -124,7 +124,7 @@ export const About3 = ({
                   asChild
                 >
                   <a
-                    href={breakout.buttonUrl}
+                    href="/auth/signin"
                     target="_blank"
                   >
                     {breakout.buttonText}

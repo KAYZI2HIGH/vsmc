@@ -6,7 +6,7 @@ export default function StatsSection() {
       <div className="mx-auto max-w-5xl space-y-8 px-6 md:space-y-12">
         <div className="relative z-10 max-w-3xl space-y-6">
           <h2 className="text-4xl font-medium lg:text-5xl">
-            The <span className="text-[#814AC8]">VSMC</span> platform
+            The <span className="not-dark:text-[#814AC8]">VSMC</span> platform
             revolutionizes smart contract deployment.
           </h2>
           <p className="max-w-xl">

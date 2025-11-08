@@ -34,6 +34,7 @@ import {
 } from "@/components/ui/command";
 import { Logo } from "./sections/hero-section-2";
 import Link from "next/link";
+import ProfileDropdown from "./ui/profile-dropdown";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -66,7 +67,7 @@ export function Header() {
 
   return (
     <>
-      <header className="bg-background border-b sticky top-0 z-50 overflow-hidden">
+      <header className="bg-background border-b sticky top-0 z-50 max-w-full">
         <div className="mx-auto">
           <div className="flex items-center justify-between p-4 sm:px-6 lg:px-8">
             <Link href={"/"}>
@@ -81,6 +82,7 @@ export function Header() {
                 <Plus className="w-4 h-4" />
                 <span>New Deployment</span>
               </Button>
+              <ProfileDropdown />
 
               <Sheet
                 open={mobileOpen}
@@ -169,7 +171,7 @@ export function Header() {
 
           {/* Desktop Secondary Navigation */}
           <nav className="hidden lg:block border-t">
-            <ul className="flex justify-center items-center -mx-2">
+            <ul className="flex justify-center items-center">
               {navItems.map((item, idx) => (
                 <li key={idx}>
                   <a

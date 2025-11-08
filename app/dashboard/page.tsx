@@ -18,7 +18,7 @@ export default function DashboardPage() {
   const deployments = [];
 
   return (
-    <>
+    <section className="relative z-10" >
       <Header />
       <div className="container mx-auto p-6">
         {/* <div className="mb-8 flex items-center justify-between">
@@ -41,7 +41,7 @@ export default function DashboardPage() {
         </div> */}
 
         {/* Quick Stats */}
-        <div className="mb-6 grid gap-6 md:grid-cols-3">
+        <div className="mb-6 grid gap-6 md:grid-cols-3 -z-100">
           <Card className="border bg-transparent outline-none shadow-none">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
@@ -112,6 +112,6 @@ export default function DashboardPage() {
           </div>
         )}
       </div>
-    </>
+    </section>
   );
 }
