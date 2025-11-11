@@ -1,0 +1,11 @@
+{
+	"servers": {
+		"composer-kit-mcp": {
+			"command": "uvx",
+			"args": [
+				"composer-kit-mcp"
+			],
+		}
+	},
+	"inputs": []
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Equal, ArrowRight, Moon, Sun } from "@aliimam/icons";
+import { Equal, Moon, Sun } from "@aliimam/icons";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { Toggle } from "@/components/ui/toggle";
@@ -40,30 +40,35 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
-    { label: "Overview", href: "#", active: true },
-    { label: "Design Systems", href: "#" },
-    { label: "UI Kits", href: "#" },
-    { label: "Brand Assets", href: "#" },
-    { label: "Templates", href: "#" },
-    { label: "Workshops", href: "#" },
-    { label: "Design Labs", href: "#" },
-    { label: "Case Studies", href: "#" },
-    { label: "Resources", href: "#" },
+    { label: "Deploy", href: "/dashboard", active: true },
+    { label: "Repositories", href: "#" },
+    { label: "Deployments", href: "#" },
+    { label: "Contracts", href: "#" },
+    { label: "Documentation", href: "#" },
   ];
 
-  const properties = [
+  const resources = [
     {
-      location: "Design Hub – India",
-      venues: [{ name: "Creative Studio", href: "#" }],
+      location: "Getting Started",
+      venues: [
+        { name: "Quick Deploy Guide", href: "#" },
+        { name: "Setup Instructions", href: "#" },
+      ],
     },
     {
-      location: "Design Hub – Global",
+      location: "Resources",
       venues: [
-        { name: "UI/UX Studio", href: "#" },
-        { name: "Branding Lab", href: "#" },
+        { name: "Celo Docs", href: "https://docs.celo.org" },
+        { name: "Hardhat Guide", href: "https://hardhat.org" },
+        {
+          name: "GitHub Repository",
+          href: "https://github.com/KAYZI2HIGH/vsmc",
+        },
       ],
     },
   ];
+
+  const properties = resources;
 
   return (
     <>
@@ -80,7 +85,7 @@ export function Header() {
               <ModeToggle />
               <Button className="md:flex items-center hidden gap-2 bg-[#814AC8] text-white hover:bg-[#814AC8]/80">
                 <Plus className="w-4 h-4" />
-                <span>New Deployment</span>
+                <span>Deploy Contract</span>
               </Button>
               <ProfileDropdown />
 
@@ -113,7 +118,9 @@ export function Header() {
                       >
                         <AccordionTrigger className="bg-accent hover:bg-accent/80 px-4 rounded-lg hover:no-underline">
                           <div className="text-left">
-                            <div className="font-medium">Design Hub</div>
+                            <div className="font-medium">
+                              Smart Contract Deployment
+                            </div>
                             <div className="text-sm text-muted-foreground">
                               / Overview
                             </div>
@@ -154,6 +161,16 @@ export function Header() {
                                   href={venue.href}
                                   className="block py-3 text-lg font-medium hover:text-muted-foreground transition-colors"
                                   onClick={() => setMobileOpen(false)}
+                                  target={
+                                    venue.href.startsWith("http")
+                                      ? "_blank"
+                                      : undefined
+                                  }
+                                  rel={
+                                    venue.href.startsWith("http")
+                                      ? "noopener noreferrer"
+                                      : undefined
+                                  }
                                 >
                                   {venue.name}
                                 </a>
@@ -219,7 +236,7 @@ export function Search() {
             aria-hidden="true"
           />
           <span className="text-muted-foreground/70 font-normal">
-            Search design tools...
+            Search contracts, repos, deployments...
           </span>
         </span>
         <kbd className="bg-background text-muted-foreground/70 ms-12 -me-1 inline-flex h-5 max-h-full items-center rounded border px-1 font-[inherit] text-[0.625rem] font-medium">
@@ -230,17 +247,17 @@ export function Search() {
         open={open}
         onOpenChange={setOpen}
       >
-        <CommandInput placeholder="Type to search components, assets, or docs..." />
+        <CommandInput placeholder="Search smart contracts, repositories, or deployments..." />
         <CommandList>
           <CommandEmpty>No matches found.</CommandEmpty>
-          <CommandGroup heading="Create">
+          <CommandGroup heading="Deploy">
             <CommandItem>
               <FilePlus2Icon
                 size={16}
                 className="opacity-60"
                 aria-hidden="true"
               />
-              <span>New project</span>
+              <span>New deployment</span>
               <CommandShortcut className="justify-center">⌘N</CommandShortcut>
             </CommandItem>
             <CommandItem>
@@ -249,7 +266,7 @@ export function Search() {
                 className="opacity-60"
                 aria-hidden="true"
               />
-              <span>New template</span>
+              <span>Browse templates</span>
               <CommandShortcut className="justify-center">⌘T</CommandShortcut>
             </CommandItem>
             <CommandItem>
@@ -258,8 +275,8 @@ export function Search() {
                 className="opacity-60"
                 aria-hidden="true"
               />
-              <span>Start design</span>
-              <CommandShortcut className="justify-center">⌘S</CommandShortcut>
+              <span>Configure contract</span>
+              <CommandShortcut className="justify-center">⌘C</CommandShortcut>
             </CommandItem>
           </CommandGroup>
           <CommandSeparator />
@@ -270,7 +287,7 @@ export function Search() {
                 className="opacity-60"
                 aria-hidden="true"
               />
-              <span>Go to workspace</span>
+              <span>Go to dashboard</span>
             </CommandItem>
             <CommandItem>
               <ArrowUpRightIcon
@@ -278,7 +295,7 @@ export function Search() {
                 className="opacity-60"
                 aria-hidden="true"
               />
-              <span>Go to assets</span>
+              <span>View deployments</span>
             </CommandItem>
             <CommandItem>
               <ArrowUpRightIcon
@@ -286,11 +303,11 @@ export function Search() {
                 className="opacity-60"
                 aria-hidden="true"
               />
-              <span>Go to documentation</span>
+              <span>Documentation</span>
             </CommandItem>
           </CommandGroup>
           <CommandSeparator />
-          <CommandGroup heading="Themes">
+          <CommandGroup heading="Settings">
             <CommandItem>
               <PaletteIcon
                 size={16}
@@ -310,9 +327,13 @@ export function Search() {
 export function ModeToggle() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+
+  // eslint-disable react-hooks/set-state-in-effect
   useEffect(() => {
     setMounted(true);
   }, []);
+  // eslint-enable react-hooks/set-state-in-effect
+
   if (!mounted) return null;
   return (
     <div className="flex flex-col justify-center">
