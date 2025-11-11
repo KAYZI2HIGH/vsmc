@@ -12,15 +12,17 @@ import {
 } from "@/components/ui/card";
 import { Plus, Package, Globe } from "lucide-react";
 import { Header } from "@/components/header-02";
+import { DeploymentList } from "@/components/deployment-list";
+import { dummyDeployments } from "@/lib/data";
 
 export default function DashboardPage() {
   // Mock data for now
-  const deployments = [];
+  const deployments = dummyDeployments;
 
   return (
-    <section className="relative z-10" >
+    <section className="relative z-10 h-screen">
       <Header />
-      <div className="container mx-auto p-6">
+      <div className="container mx-auto p-4 flex max-md:flex-col gap-4">
         {/* <div className="mb-8 flex items-center justify-between">
           <div>
             <h1 className="text-4xl font-bold mb-2">Deployments</h1>
@@ -41,8 +43,8 @@ export default function DashboardPage() {
         </div> */}
 
         {/* Quick Stats */}
-        <div className="mb-6 grid gap-6 md:grid-cols-3 -z-100">
-          <Card className="border bg-transparent outline-none shadow-none">
+        <div className="grid gap-4 md:w-[400px] -z-100">
+          <Card className="border outline-none shadow-none bg-card/50">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
                 Total Deployments
@@ -50,25 +52,23 @@ export default function DashboardPage() {
               <Package className="h-4 w-4 text-[#814AC8]" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">0</div>
-              <p className="text-xs text-[#814AC8]">Active contracts</p>
+              <div className="text-5xl font-medium mb-1.5">0</div>
+              <p className="text-xs">Active contracts</p>
             </CardContent>
           </Card>
 
-          <Card className="border bg-transparent outline-none shadow-none">
+          <Card className="border outline-none shadow-none bg-card/50">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Networks</CardTitle>
               <Globe className="h-4 w-4 text-[#814AC8]" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">2</div>
-              <p className="text-xs text-[#814AC8]">
-                Alfajores & Mainnet
-              </p>
+              <div className="text-5xl font-medium mb-1.5">2</div>
+              <p className="text-xs">Alfajores & Mainnet</p>
             </CardContent>
           </Card>
 
-          <Card className="border bg-transparent outline-none shadow-none">
+          <Card className="border outline-none shadow-none bg-card/50">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
                 Success Rate
@@ -76,8 +76,8 @@ export default function DashboardPage() {
               <Package className="h-4 w-4 text-[#814AC8]" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">—</div>
-              <p className="text-xs text-[#814AC8]">No data yet</p>
+              <div className="text-5xl font-medium mb-1.5">—</div>
+              <p className="text-xs">No data yet</p>
             </CardContent>
           </Card>
         </div>
@@ -107,9 +107,7 @@ export default function DashboardPage() {
             </CardHeader>
           </Card>
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {/* Deployment cards will go here */}
-          </div>
+          <DeploymentList deployments={deployments} />
         )}
       </div>
     </section>
