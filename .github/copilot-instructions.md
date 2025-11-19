@@ -2,7 +2,15 @@
 
 ## Project Overview
 
-**VSMC** ("Vercel for Smart Contracts") is a Next.js + TypeScript application enabling one-click smart contract deployments from GitHub to Celo blockchain. The architecture spans authentication, GitHub API integration, sandboxed compilation, and wallet-signed on-chain deployments.
+**VSMC** ("Vercel for Smart Contracts") is a Next.js + TypeScript application enabling one-click smart contract deployments from GitHub to multiple blockchains (Celo + Mantle). The architecture spans authentication, GitHub API integration, sandboxed compilation, and wallet-signed on-chain deployments to EVM-compatible networks.
+
+### Current Strategic Focus (Nov 2025 - Dec 2025)
+
+- **Primary Goal**: Win **Mantle Global Hackathon 2025** ($150k prize pool)
+- **Track**: Infrastructure & Tooling
+- **Supported Networks**: Celo (base) + Mantle L2 (hackathon focus)
+- **Milestone**: Register by Dec 31, 2025 and submit working MVP
+- **Post-Hackathon**: Expand to Polygon, Arbitrum, and Polkadot
 
 ## Architecture & Key Concepts
 
@@ -11,7 +19,8 @@
 - **Framework**: Next.js 16 (App Router) with React 19
 - **Auth**: NextAuth.js v5 (GitHub OAuth) + Supabase Adapter (manages users, sessions, accounts)
 - **Styling**: Tailwind CSS v4 + shadcn UI components
-- **Blockchain**: Wagmi + Viem for wallet/Celo interaction, RainbowKit for wallet UI
+- **Blockchain**: Wagmi + Viem for multi-chain wallet/deployment interaction, RainbowKit for wallet UI
+- **Supported Networks**: Celo (Alfajores/Mainnet), Mantle (Testnet/Mainnet), future: Polygon, Arbitrum, Polkadot
 - **State Management**: TanStack React Query
 - **Database**: Supabase (authentication via NextAuth adapter, deployments + jobs tables)
 - **Backend Services**: Docker sandbox for Hardhat compilation (future)
@@ -19,9 +28,8 @@
 ### Major Data Flows
 
 1. **Auth Flow**: GitHub OAuth → NextAuth session → Protected routes (`app/dashboard`)
-2. **Repo Selection**: GitHub OAuth token → Repo picker → Eligibility check (Hardhat structure)
-3. **Deployment Flow**: Contract detection → Constructor validation → Compile (sandbox) → Deploy (user-signed via Wagmi)
-4. **Async Jobs**: Deployments tracked via `Job` records (validate → compile → deploy states stored in Supabase)
+2. **Deployment Flow**: Dashboard → RepoPicker (select repo) → Deploy page → Eligibility check (Hardhat validation) → Contract selection → Constructor config → Compile (sandbox) → Deploy (user-signed via Wagmi)
+3. **Async Jobs**: Deployments tracked via `Job` records (validate → compile → deploy states stored in Supabase)
 
 ### File Structure & Responsibilities
 
@@ -73,17 +81,45 @@ npm start       # Production server (requires build)
 npm run lint    # ESLint check
 ```
 
-### Development Milestones (from `7_DAY_PLAN.md`)
+### Development Milestones
 
-- **Phase 1**: Landing page + Auth.js v5 + Header/Footer + Dark mode
-- **Phase 2**: Dashboard UI + Supabase schema + Empty states
-- **Phase 3**: Repo picker + GitHub API + Eligibility checks (Hardhat detection)
-- **Phase 4**: Jobs schema + Build logs polling
-- **Phase 5**: Contract preview + Constructor form + Stepper (Validate → Build → Deploy)
-- **Phase 6**: Docker sandbox compilation
-- **Phase 7**: Deployment configuration UX
-- **Phase 8**: Wallet integration (Wagmi/RainbowKit) + Celo deployment
-- **Phase 9**: Hardening, rate limiting, responsive fixes
+**Phase 1-7**: Foundation & UI (Completed/In-Progress)
+
+- Landing page, Auth, Dashboard UI, Repo picker (with demo data), Jobs schema, Contract preview, Deployment UX
+
+**Phase 3: Repo Integration (CURRENT - IN PROGRESS)**
+
+- ✅ RepoPicker component exists (demo data via `dummyGitHubRepositories`)
+- 🟡 **GitHub API Integration** - Replace demo data with real repos
+  - Fetch authenticated user's repositories from GitHub API
+  - Implement search/pagination in RepoPicker
+- 🟡 **Eligibility Checks** - Validate Hardhat projects on deploy page
+  - Check for `hardhat.config.js` or `hardhat.config.ts`
+  - Validate `contracts/` directory exists
+  - Verify Solidity files present
+- 🟡 **Flow**: Dashboard → RepoPicker modal → Select repo → Deploy page (eligibility check happens here)
+
+**Phase 8: Multi-Chain Support (Current)**
+
+- ✅ Celo integration (MetaMask/Valora)
+- 🟡 **Mantle integration** (for hackathon)
+  - Add Mantle network selector
+  - Test on Mantle testnet
+  - Ensure feature parity with Celo
+  - Expected: 3-5 days development
+
+**Phase 9: Hardening & Hackathon**
+
+- Rate limiting, responsive fixes
+- Mantle optimization
+- Submission to Mantle Hackathon (Infrastructure & Tooling track)
+- Deploy both Celo + Mantle in demo
+
+**Phase 10+: Post-Hackathon Expansion**
+
+- Polygon, Arbitrum L2 support
+- Polkadot parachain support (if time permits)
+- True multi-chain abstraction layer
 
 ## Project-Specific Patterns & Conventions
 
@@ -145,6 +181,20 @@ npm run lint    # ESLint check
 - Wallet connection: RainbowKit + Wagmi
 - Deployment: User signs via MetaMask/Valora, contract bytecode sent on-chain
 - Type: `CeloTransaction`, network config: `CeloNetworkConfig` (from `lib/types.d.ts`)
+- **Status**: ✅ Production-ready, proven with multiple test deployments
+
+### Mantle Blockchain (Hackathon Focus)
+
+- Networks: Sepolia (testnet), Mainnet
+- Wallet connection: RainbowKit + Wagmi (same as Celo)
+- Deployment: User signs via MetaMask/other EVM wallets
+- Type: `MantleTransaction`, network config: `MantleNetworkConfig` (from `lib/types.d.ts`)
+- **Status**: 🟡 In development for hackathon submission (Dec 31, 2025)
+- **Integration**: Add to network selector, reuse compilation & deployment logic
+- **Key Features**:
+  - EVM-compatible (Hardhat contracts work directly)
+  - Lower gas fees (~90% cheaper than Ethereum L1)
+  - Modular L2 architecture (execution, consensus, settlement separated)
 
 ### Supabase (Future)
 
@@ -153,7 +203,44 @@ npm run lint    # ESLint check
 - Real-time: Job status polling (check `JobStatus` enum)
 - **Auth Schema**: Managed by NextAuth.js via `@auth/supabase-adapter` in `next_auth` schema
 
-### Docker Sandbox (Future)
+## Mantle Global Hackathon 2025 Strategy
+
+### Overview
+
+- **Event**: Mantle Global Hackathon 2025 (Oct 15 - Dec 31, 2025)
+- **Prize Pool**: $150,000 USD
+- **Track**: Infrastructure & Tooling ($15,000 track prize)
+- **URL**: https://www.hackquest.io/hackathons/Mantle-Global-Hackathon-2025
+- **Registration**: 47 days remaining (register ASAP)
+
+### VSMC Positioning
+
+- **Category**: Developer SDKs & deployment tooling
+- **Value Proposition**: One-click smart contract deployment across multiple EVM chains
+- **MVP Status**: Production-ready on Celo, adding Mantle support
+- **Demo**: GitHub repo → Network selector (Celo/Mantle) → One-click deploy → Live contract
+
+### Submission Requirements
+
+- GitHub repository with README and deployment instructions
+- Demo video (3–5 minutes) or live demo URL
+- One-pager: problem, solution, business model, roadmap
+- Team bios and contact info
+- Compliance declaration
+
+### Success Criteria
+
+- ✅ Both Celo AND Mantle deployments working
+- ✅ Tested on Mantle testnet (Sepolia)
+- ✅ Clean code, good UX, clear documentation
+- ✅ Judges appreciate multi-chain infrastructure tool
+- ✅ Target: $15k track prize minimum, aim for Grand Prize ($30k)
+
+### Post-Hackathon (Phase 10)
+
+- Use Mantle validation to approach Polkadot ecosystem
+- Expand to Polygon, Arbitrum with same abstraction
+- Position as "Vercel for Web3 smart contracts" across all major L2s
 
 ## AI Agent Tools & MCP Servers
 
@@ -254,6 +341,8 @@ export async function GET(req: Request) {
 
 ---
 
-**Last Updated**: November 2025  
-**Branch**: `feat/auth-landing-foundations`  
-For questions, refer to `SETUP.md`, `7_DAY_PLAN.md`, or `CONTRIBUTING.md`.
+**Last Updated**: November 14, 2025  
+**Branch**: `feat/m2-repo-eligibily`  
+**Current Phase**: Phase 8 (Multi-Chain Support - Mantle Integration)  
+**Hackathon Focus**: Mantle Global Hackathon 2025 (Infrastructure & Tooling Track)  
+For questions, refer to `SETUP.md`, `MANTLE_SETUP.md`, or `CONTRIBUTING.md`.

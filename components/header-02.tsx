@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Equal, Moon, Sun } from "@aliimam/icons";
+import { Equal, Github, Moon, Sun } from "@aliimam/icons";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { Toggle } from "@/components/ui/toggle";
@@ -13,6 +13,8 @@ import {
   SearchIcon,
   PenToolIcon,
   Plus,
+  FolderGit,
+  Wallet,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -32,19 +34,91 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Logo } from "./sections/hero-section-2";
 import Link from "next/link";
 import ProfileDropdown from "./ui/profile-dropdown";
+import { useRepos } from "@/hooks/use-github";
+import { dummyGitHubRepositories } from "@/lib/data";
 
-export function Header() {
+interface HeaderProps {
+  activeTab?: string;
+  onTabChange?: (tabId: string) => void;
+}
+
+export function Header({ activeTab = "dashboard", onTabChange }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
-    { label: "Deploy", href: "/dashboard", active: true },
-    { label: "Repositories", href: "#" },
-    { label: "Deployments", href: "#" },
-    { label: "Contracts", href: "#" },
-    { label: "Documentation", href: "#" },
+    {
+      label: "Dashboard",
+      href: "/dashboard",
+      active: true,
+      description: "Your deployment history and status",
+    },
+    {
+      label: "Contracts",
+      href: "#",
+      active: false,
+      badge: "Soon",
+      description: "View and interact with deployed contracts",
+    },
+    {
+      label: "Teams",
+      href: "#",
+      active: false,
+      badge: "Q1 2024",
+      description: "Collaborate with team members",
+    },
+    {
+      label: "Templates",
+      href: "#",
+      active: false,
+      badge: "Q1 2024",
+      description: "Pre-built contract templates",
+    },
+    {
+      label: "Analytics",
+      href: "#",
+      active: false,
+      badge: "Q1 2024",
+      description: "Deployment metrics and insights",
+    },
+    {
+      label: "Multi-chain",
+      href: "#",
+      active: false,
+      badge: "Q2 2024",
+      description: "Deploy to multiple blockchains",
+    },
+    {
+      label: "CI/CD",
+      href: "#",
+      active: false,
+      badge: "Q2 2024",
+      description: "Automated deployment pipelines",
+    },
+    {
+      label: "Marketplace",
+      href: "#",
+      active: false,
+      badge: "Q2 2024",
+      description: "Discover and share contracts",
+    },
+    {
+      label: "Documentation",
+      href: "https://docs.vsmc.dev",
+      active: false,
+      external: true,
+      description: "Guides and API reference",
+    },
+    {
+      label: "Support",
+      href: "https://discord.gg/vsmc",
+      active: false,
+      external: true,
+      description: "Get help from our community",
+    },
   ];
 
   const resources = [
@@ -74,7 +148,7 @@ export function Header() {
     <>
       <header className="bg-background border-b sticky top-0 z-50 max-w-full">
         <div className="mx-auto">
-          <div className="flex items-center justify-between p-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between p-4 py-2  sm:px-6 lg:px-8">
             <Link href={"/"}>
               <Logo />
             </Link>
@@ -84,8 +158,8 @@ export function Header() {
             <div className="flex items-center gap-4">
               <ModeToggle />
               <Button className="md:flex items-center hidden gap-2 bg-[#814AC8] text-white hover:bg-[#814AC8]/80">
-                <Plus className="w-4 h-4" />
-                <span>Deploy Contract</span>
+                <Wallet className="w-4 h-4" />
+                <span>Connect Wallet</span>
               </Button>
               <ProfileDropdown />
 
@@ -188,22 +262,28 @@ export function Header() {
 
           {/* Desktop Secondary Navigation */}
           <nav className="hidden lg:block border-t">
-            <ul className="flex justify-center items-center">
-              {navItems.map((item, idx) => (
-                <li key={idx}>
-                  <a
-                    href={item.href}
-                    className={`block px-4 py-3 text-sm transition-colors ${
-                      item.active
-                        ? "border-b-2 border-[#814AC8] font-semibold"
-                        : "hover:bg-[#814AC8]/10"
-                    }`}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <Tabs
+              value={activeTab}
+              onValueChange={onTabChange}
+              className="w-full max-w-lg mx-auto"
+            >
+              <TabsList className="w-full justify-center rounded-none bg-transparent border-0 h-auto p-0 gap-0">
+                {navItems.map((item, idx) => {
+                  const tabValue = item.label
+                    .toLowerCase()
+                    .replace(/\s+/g, "-");
+                  return (
+                    <TabsTrigger
+                      key={idx}
+                      value={tabValue}
+                      className="rounded-none px-4 py-3 text-sm border-0 shadow-none! cursor-pointer data-[state=active]:border-b-2! data-[state=active]:border-[#814AC8]! data-[state=active]:font-semibold! data-[state=inactive]:hover:bg-[#814AC8]/10 border-b-2 border-transparent transition-colors"
+                    >
+                      {item.label}
+                    </TabsTrigger>
+                  );
+                })}
+              </TabsList>
+            </Tabs>
           </nav>
         </div>
       </header>
@@ -357,5 +437,92 @@ export function ModeToggle() {
         </Toggle>
       </div>
     </div>
+  );
+}
+
+export function RepoPicker({ children }: { children: React.ReactNode }) {
+  const [open, setOpen] = React.useState(false);
+  const [search, setSearch] = React.useState("");
+  const { data, isLoading, error } = useRepos({ search, per_page: 50 });
+  const repos = data?.data || [];
+
+  const handleRepoSelect = (repoFullName: string) => {
+    console.log("Selected repo:", repoFullName);
+    setOpen(false);
+    // Navigate to deploy page with repo param
+    const [owner, repo] = repoFullName.split("/");
+    window.location.href = `/dashboard/deploy?repo=${owner}/${repo}`;
+  };
+
+  return (
+    <>
+      <div onClick={() => setOpen(true)}>{children}</div>
+      <CommandDialog
+        open={open}
+        onOpenChange={setOpen}
+      >
+        <CommandInput
+          placeholder="Search your GitHub repositories..."
+          value={search}
+          onValueChange={setSearch}
+        />
+        <CommandList>
+          <CommandEmpty>
+            {isLoading ? "Loading repositories..." : "No repositories found."}
+          </CommandEmpty>
+
+          {error && (
+            <CommandEmpty>
+              Error loading repositories: {(error as Error).message}
+            </CommandEmpty>
+          )}
+
+          <CommandGroup heading="Your Repositories">
+            {repos?.map((repo: any) => (
+              <CommandItem
+                key={repo.id}
+                value={repo.full_name}
+                onSelect={() => handleRepoSelect(repo.full_name)}
+                className="cursor-pointer"
+              >
+                <FolderGit
+                  size={16}
+                  className="opacity-60 mr-2"
+                  aria-hidden="true"
+                />
+                <span className="flex-1">
+                  {repo.name}
+                  {repo.private && (
+                    <span className="text-xs text-muted-foreground ml-2">
+                      Private
+                    </span>
+                  )}
+                </span>
+                <CommandShortcut className="text-xs text-muted-foreground">
+                  {repo.language || "Code"}
+                </CommandShortcut>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+
+          <CommandGroup heading="Actions">
+            <CommandItem
+              onSelect={() => {
+                setOpen(false);
+                // Add new repo logic here
+                window.open("https://github.com/new", "_blank");
+              }}
+            >
+              <Github
+                size={16}
+                className="opacity-60 mr-2"
+                aria-hidden="true"
+              />
+              <span>Create new repository</span>
+            </CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </CommandDialog>
+    </>
   );
 }

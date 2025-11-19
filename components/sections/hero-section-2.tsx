@@ -235,7 +235,7 @@ const menuItems = [
 ];
 
 export const HeroHeader = () => {
-  const {data: session} = useSession()
+  const { data: session } = useSession();
   const [menuState, setMenuState] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
 
@@ -343,7 +343,7 @@ export const HeroHeader = () => {
                         <span>Dashboard</span>
                       </Link>
                     </Button>
-                    <ProfileDropdown/>
+                    <ProfileDropdown />
                   </div>
                 )}
               </div>

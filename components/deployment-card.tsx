@@ -39,7 +39,7 @@ function ProjectIcon({ name }: { name: string }) {
   return (
     <div
       className={cn(
-        "flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold",
+        "flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold logo-font tracking-wider",
         colors[colorIndex]
       )}
     >
@@ -153,7 +153,7 @@ export function DeploymentCard({ deployment }: DeploymentCardProps) {
         <div className="flex items-center gap-2 flex-wrap">
           <Link
             href={contractUrl || `#`}
-            className="font-semibold text-foreground hover:underline text-base leading-tight"
+            className="font-semibold text-foreground hover:underline text-base leading-tight logo-font"
             onClick={(e) => {
               if (!contractUrl) {
                 e.preventDefault();
@@ -163,7 +163,7 @@ export function DeploymentCard({ deployment }: DeploymentCardProps) {
             {deployment.github_repo_name}
           </Link>
         </div>
-        <div className="flex items-center gap-3 flex-wrap">
+        <div className="flex items-center gap-3">
           <Link
             href={contractUrl || deployment.github_repo_url}
             className="text-sm text-muted-foreground hover:text-foreground truncate"
@@ -233,13 +233,20 @@ export function DeploymentCard({ deployment }: DeploymentCardProps) {
               <span className="sr-only">More options</span>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
+          <DropdownMenuContent
+            align="end"
+            onClick={(e) => e.stopPropagation()}
+          >
             <DropdownMenuItem asChild>
               <Link href={`/deployments/${deployment.id}`}>View Details</Link>
             </DropdownMenuItem>
             {contractUrl && (
               <DropdownMenuItem asChild>
-                <Link href={contractUrl} target="_blank" rel="noopener noreferrer">
+                <Link
+                  href={contractUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   View on Celoscan
                 </Link>
               </DropdownMenuItem>
