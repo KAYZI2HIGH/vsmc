@@ -7,6 +7,8 @@ import NextAuth from "next-auth";
 declare module "next-auth" {
   interface Session {
     accessToken?: string;
+    refreshToken?: string;
+    expiresAt?: number;
     user: {
       id: string;
       email: string;
@@ -22,8 +24,10 @@ declare module "next-auth" {
 
 declare module "next-auth/jwt" {
   interface JWT {
+    id?: string;
     accessToken?: string;
     refreshToken?: string;
+    expiresAt?: number;
   }
 }
 
@@ -360,4 +364,64 @@ export interface DeploymentSignature {
   signedBy: string;
   signedAt: string;
   network: CeloNetwork;
+}
+
+// ============================================================================
+// Contract File Types (Phase 4)
+// ============================================================================
+
+export interface ContractFile {
+  name: string;
+  path: string;
+  content: string;
+  isCompiled: boolean;
+}
+
+export interface ParsedContract {
+  name: string;
+  path: string;
+  abi: any[];
+  bytecode: string;
+  constructorParams: ConstructorArg[];
+}
+
+export interface ContractLoadResult {
+  success: boolean;
+  contracts: ContractFile[];
+  totalCount: number;
+  errors: string[];
+}
+
+export interface ContractCompileResult {
+  success: boolean;
+  contracts: ParsedContract[];
+  duration: number;
+  errors: string[];
+  warnings: string[];
+}
+
+// ============================================================================
+// Network Support Types (Phase 4)
+// ============================================================================
+
+export type SupportedNetwork =
+  | "alfajores"
+  | "celo-mainnet"
+  | "mantle-sepolia"
+  | "mantle-mainnet";
+
+export interface NetworkConfig {
+  id: SupportedNetwork;
+  name: string;
+  chainId: number;
+  rpcUrl: string;
+  explorerUrl: string;
+  faucetUrl?: string;
+  nativeCurrency: {
+    name: string;
+    symbol: string;
+    decimals: number;
+  };
+  isTestnet: boolean;
+  isSupported: boolean;
 }

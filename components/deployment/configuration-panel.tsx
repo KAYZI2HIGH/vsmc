@@ -30,6 +30,7 @@ interface ConfigurationPanelProps {
   deploymentStatus: "validate" | "waiting" | "build" | "signature" | "success";
   onDeploy: () => void;
   onCancel: () => void;
+  deploymentError?: string | null;
 }
 
 export function ConfigurationPanel({
@@ -42,6 +43,7 @@ export function ConfigurationPanel({
   deploymentStatus,
   onDeploy,
   onCancel,
+  deploymentError,
 }: ConfigurationPanelProps) {
   const currentBlockchain = BLOCKCHAINS.find(
     (b) => b.id === deploymentState.blockchain
@@ -60,7 +62,7 @@ export function ConfigurationPanel({
           CANCEL
         </Button>
         <Button
-          disabled={deploymentStatus !== "waiting"}
+          disabled={deploymentStatus !== "waiting" || !!deploymentError}
           onClick={onDeploy}
           className="flex-1 h-full rounded-none bg-[#814AC8] text-white hover:bg-[#814AC8]/90 text-xs font-medium flex items-center justify-center gap-2"
         >

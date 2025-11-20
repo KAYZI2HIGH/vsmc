@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { GitHubRepository } from "@/lib/types.d";
+import { GitHubRepository, ContractLoadResult } from "@/lib/types.d";
 
 interface UseReposOptions {
   page?: number;
@@ -57,5 +57,30 @@ export function useCheckEligibility(owner: string, repo: string) {
       return response.json();
     },
     enabled: !!owner && !!repo,
+  });
+}
+
+export function useContracts(owner: string | null, repo: string | null) {
+  return useQuery({
+    queryKey: ["contracts", owner, repo],
+    queryFn: async () => {
+      if (!owner || !repo) {
+        throw new Error("No repository specified");
+      }
+
+      const response = await fetch(
+        `/api/github/load-contracts?owner=${owner}&repo=${repo}`
+      );
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || "Failed to load contracts");
+      }
+
+      return response.json() as Promise<ContractLoadResult>;
+    },
+    enabled: !!owner && !!repo,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    retry: 2,
   });
 }

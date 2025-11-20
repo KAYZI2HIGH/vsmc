@@ -179,34 +179,13 @@ export function MainContentArea({
       {/* Main Content */}
       <div className="flex-1 overflow-auto">
         <div className="p-6 space-y-6 h-full">
-          {error && (
-            <div className="bg-destructive/10 border border-destructive rounded-lg p-4 flex items-start gap-3">
-              <AlertCircle
-                className="text-destructive shrink-0 mt-0.5"
-                size={20}
-              />
-              <div className="flex-1">
-                <p className="text-sm font-medium text-destructive">
-                  Deployment Error
-                </p>
-                <p className="text-xs text-destructive/80 mt-1">{error}</p>
-              </div>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={onClearError}
-                className="shrink-0"
-              >
-                ×
-              </Button>
-            </div>
-          )}
           <div className="border rounded-lg bg-card h-full flex flex-col">
             {/* VALIDATION SECTION */}
             <div className="p-4 border-b flex items-center justify-between transition-colors">
               <div className="flex items-center gap-3">
                 {deploymentStatus === "validate" ||
-                deploymentStatus === "waiting" ? (
+                deploymentStatus === "waiting" ||
+                error ? (
                   <ChevronDown size={16} />
                 ) : (
                   <ChevronRight size={16} />
@@ -214,7 +193,12 @@ export function MainContentArea({
                 <span className="font-medium">Validation</span>
               </div>
               <div className="flex items-center gap-2">
-                {deploymentStatus !== "validate" ? (
+                {error ? (
+                  <AlertCircle
+                    size={16}
+                    className="text-destructive"
+                  />
+                ) : deploymentStatus !== "validate" ? (
                   <CheckCheck
                     size={16}
                     className="text-green-500"
@@ -260,7 +244,24 @@ export function MainContentArea({
               </div>
             )}
 
-            {deploymentStatus === "waiting" && (
+            {error && (
+              <div className="w-full min-h-[200px] flex-1 flex flex-col items-center justify-center border-b gap-4 py-8">
+                <AlertCircle
+                  className="text-destructive"
+                  size={40}
+                />
+                <div className="text-center space-y-3">
+                  <p className="font-medium text-foreground text-lg">
+                    Validation Error
+                  </p>
+                  <p className="text-sm text-destructive/80 max-w-xs">
+                    {error}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {deploymentStatus === "waiting" && !error && (
               <div className="w-full min-h-[200px] flex-1 flex flex-col items-center justify-center border-b gap-4 py-8">
                 <AlertCircle
                   className="text-yellow-500 animate-pulse"

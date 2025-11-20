@@ -8,6 +8,7 @@ import { GitHubRepository, RepoEligibilityCheck } from "@/lib/types.d";
 export async function GET(req: Request) {
   try {
     const session = await auth();
+    console.log(session)
 
     if (!session?.user) {
       return Response.json({ error: "Unauthorized" }, { status: 401 });

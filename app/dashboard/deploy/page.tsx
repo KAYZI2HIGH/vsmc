@@ -1,6 +1,7 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -10,11 +11,14 @@ import { DeploymentHeader } from "@/components/deployment/deployment-header";
 import { ContractsSidebar } from "@/components/deployment/contracts-sidebar";
 import { ConfigurationPanel } from "@/components/deployment/configuration-panel";
 import { MainContentArea } from "@/components/deployment/main-content-area";
+import { ContractsList } from "@/components/deployment/contracts-list";
 import {
   BLOCKCHAINS,
   ConstructorParam,
   DeploymentState,
 } from "@/lib/deployment-types";
+import { useCheckEligibility, useContracts } from "@/hooks/use-github";
+import { ContractFile } from "@/lib/types";
 
 const MOCK_CONTRACTS = [
   "CeloNFTMarketplace.sol",
@@ -25,13 +29,48 @@ const MOCK_CONTRACTS = [
 ];
 
 const DeploymentPage = () => {
+  const searchParams = useSearchParams();
+  const repo = searchParams.get("repo"); // Format: "owner/repo"
+
+  // Parse repo into owner and repo name
+  const [repoOwner, repoName] = repo ? repo.split("/") : ["", ""];
+
   const [activeTab, setActiveTab] = useState<string>("deployment");
 
   const [deploymentStatus, setDeploymentStatus] = useState<
     "validate" | "waiting" | "build" | "signature" | "success"
   >("validate");
 
+  // Eligibility check hook
+  const { data: eligibilityResult, isLoading: isCheckingEligibility } =
+    useCheckEligibility(repoOwner, repoName);
+
+  // Load contracts from repository
+  const { data: contractsResult, isLoading: isLoadingContracts } = useContracts(
+    repoOwner || null,
+    repoName || null
+  );
+
   const [deploymentError, setDeploymentError] = useState<string | null>(null);
+  const [selectedContractFile, setSelectedContractFile] =
+    useState<ContractFile | null>(null);
+
+  // Handle eligibility check results
+  useEffect(() => {
+    if (!isCheckingEligibility && eligibilityResult) {
+      if (!eligibilityResult.isEligible) {
+        // Show first error from eligibility check
+        const errorMessage =
+          eligibilityResult.errors?.[0] ||
+          "Repository is not eligible for deployment";
+        setDeploymentError(errorMessage);
+      } else {
+        // Eligibility check passed, clear any previous error and transition to waiting
+        setDeploymentError(null);
+        setDeploymentStatus("waiting");
+      }
+    }
+  }, [eligibilityResult, isCheckingEligibility]);
 
   const [deploymentState, setDeploymentState] = useState<DeploymentState>({
     blockchain: "celo",
@@ -161,6 +200,7 @@ const DeploymentPage = () => {
           <DeploymentHeader
             activeTab={activeTab}
             onTabChange={setActiveTab}
+            repo={repo}
           />
           <div className="flex-1">
             <ResizablePanelGroup
@@ -171,13 +211,18 @@ const DeploymentPage = () => {
                 defaultSize={25}
                 minSize={20}
               >
-                <ContractsSidebar
-                  selectedContract={selectedContract}
-                  onSelectContract={setSelectedContract}
-                  contractSearch={contractSearch}
-                  onSearchChange={setContractSearch}
-                  contracts={MOCK_CONTRACTS}
-                />
+                <div className="h-full overflow-y-auto p-4">
+                  <ContractsList
+                    contracts={contractsResult?.contracts || []}
+                    isLoading={isLoadingContracts}
+                    error={contractsResult?.errors?.[0] || null}
+                    onSelectContract={(contract) => {
+                      setSelectedContractFile(contract);
+                      setSelectedContract(contract.name);
+                    }}
+                    selectedContract={selectedContractFile}
+                  />
+                </div>
               </ResizablePanel>
               <ResizableHandle />
               <ResizablePanel
@@ -212,6 +257,7 @@ const DeploymentPage = () => {
           deploymentStatus={deploymentStatus}
           onDeploy={handleDeploy}
           onCancel={handleCancel}
+          deploymentError={deploymentError}
         />
       </ResizablePanel>
     </ResizablePanelGroup>
