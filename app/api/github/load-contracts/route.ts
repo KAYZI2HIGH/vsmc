@@ -60,10 +60,11 @@ async function fetchRepoFiles(
   }
 
   const data = await response.json();
-  
+
   // Filter for files in the contracts/ directory
-  const contractsFiles = (data.tree || []).filter((file: any) => 
-    file.path && file.path.startsWith(path + "/") && file.type === "blob"
+  const contractsFiles = (data.tree || []).filter(
+    (file: any) =>
+      file.path && file.path.startsWith(path + "/") && file.type === "blob"
   );
 
   return {
